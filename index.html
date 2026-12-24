@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>再現シート</title><meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="再現シート"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#16305c">
@@ -94,7 +94,7 @@ label.f,.seg legend{font-weight:600}label.f{gap:7px}.seg legend{padding-bottom:7
 .g{gap:20px}dialog{background:var(--card);border-radius:18px;padding:26px;box-shadow:var(--sh2)}dialog::backdrop{background:#0f172a80}
 #toast{background:light-dark(#1e293b,#e2e8f0);color:light-dark(#fff,#0f172a);border-radius:14px;box-shadow:var(--sh2);font-weight:500}#toast button{background:none;box-shadow:none}
 /* 上部 */
-#adBar,#adm{display:flex;justify-content:flex-end;align-items:center;gap:7px;min-height:44px;padding:8px max(20px,calc((100vw - 920px)/2));background:var(--tint);color:var(--sub);font-size:14px;font-weight:600;border:0;border-bottom:1px solid var(--rule);border-radius:0;box-shadow:none;text-decoration:none;transition:color .15s}#adBar:hover:not(:disabled),#adm:hover{color:var(--acc)}#adBar:active{transform:none!important}
+#adBar{display:flex;justify-content:flex-end;align-items:center;gap:7px;min-height:44px;padding:8px max(20px,calc((100vw - 920px)/2));background:var(--tint);color:var(--sub);font-size:14px;font-weight:600;border:0;border-bottom:1px solid var(--rule);border-radius:0;box-shadow:none;text-decoration:none;transition:color .15s}#adBar:hover:not(:disabled){color:var(--acc)}#adBar:active{transform:none!important}
 header{background:var(--card);border-bottom:1px solid var(--rule);padding:14px 0}.pp>header{border:0}header .brand{display:flex;align-items:center;gap:12px}header .brand img{width:44px;height:44px;border-radius:11px;box-shadow:var(--sh)}
 #me{color:var(--sub);font-weight:500}#me button{background:none;box-shadow:none;border-color:transparent;color:var(--acc)}#note,#news{background:var(--tint);border-bottom:1px solid var(--rule);font-weight:500}
 /* ログイン・一覧 */
@@ -145,9 +145,13 @@ a.m3{margin-top:20px;gap:4px;text-decoration:none;color:var(--ink);transition:bo
 [data-i=out]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E %3Cpath d=%22M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4%22 /%3E %3Cpolyline points=%2216 17 21 12 16 7%22 /%3E %3Cline x1=%2221%22 x2=%229%22 y1=%2212%22 y2=%2212%22 /%3E %3C/svg%3E")}
 [data-i=link]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E %3Cpath d=%22M15 3h6v6%22 /%3E %3Cpath d=%22M10 14 21 3%22 /%3E %3Cpath d=%22M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6%22 /%3E %3C/svg%3E")}
 [data-i=chart]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E %3Cpath d=%22M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z%22 /%3E %3Cpath d=%22M21.21 15.89A10 10 0 1 1 8 2.83%22 /%3E %3C/svg%3E")}
+
+/* スマホの時計・電池やホームバーと重ならないようにする */
+header{padding-top:calc(14px + env(safe-area-inset-top,0px))}.w{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}main{padding-bottom:40px}#toast{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+footer{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}#adm{border-top:1px solid var(--rule);padding-top:8px}#adm summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 4px;cursor:pointer;list-style:none;color:var(--sub);font-size:14px;font-weight:600}#adm summary::-webkit-details-marker{display:none}#adm .card{margin-top:6px;font-size:15px}
+#adm .go{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:9px 18px;border:1px solid var(--rule);border-radius:12px;color:var(--acc);font-weight:600;text-decoration:none}
 </style>
 </head><body>
-<a id="adm" data-i="admin" href="https://claude.ai/artifact/7djzqVQ9jV8JzHJdEEnXBh" target="_blank" rel="noopener">管理者はこちらから</a>
 <header><div class="w top"><div class="brand"><img src="icon-192.png" alt="" width="44" height="44"><h1>再現シート</h1></div><div id="me" hidden><span id="meT"></span><button id="out">変更</button></div></div></header>
 <div id="note" role="status"><div class="w" id="noteT">読み込み中…</div></div><div id="news" hidden><div class="w t" id="newsT"></div></div>
 <main class="w">
@@ -176,7 +180,8 @@ a.m3{margin-top:20px;gap:4px;text-decoration:none;color:var(--ink);transition:bo
 </div><div class="row"><button class="p" data-i="save" id="wGo">保存する</button><button type="button" class="q" data-i="trash" id="wDel" hidden>自分の声を消す</button></div>
 <p class="s">試験後に記憶から書いたものだけ。試験中の撮影や問題用紙の持ち出しはしない。みんなには匿名、管理者には学籍番号が見える。得点の分布は5人以上で表示する。</p>
 </form>
-</section></main><div id="toast" role="status" hidden><span></span></div>
+</section></main>
+<footer class="w"><details id="adm"><summary data-i="admin">管理者の方へ</summary><div class="card"><p>管理画面はClaudeの中にあります。開くには、Claudeへのログインと管理者の登録が必要です。</p><div><a class="go" href="https://claude.ai/artifact/7djzqVQ9jV8JzHJdEEnXBh" target="_blank" rel="noopener" data-i="link">Claudeで管理画面を開く</a></div></div></details></footer><div id="toast" role="status" hidden><span></span></div>
 <script src="config.js"></script>
 <script>
 {
